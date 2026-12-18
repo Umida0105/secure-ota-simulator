@@ -1,7 +1,7 @@
 # Threat Model
 
-> **Status:** Initial draft. The mitigations below are design goals and have not
-> been implemented or verified yet.
+> **Status:** Initial draft. The mitigations below are design goals. Only the
+> gateway mTLS controls and the signing scripts have been implemented so far.
 
 This document uses STRIDE to identify threats to the system described in
 [architecture.md](architecture.md).

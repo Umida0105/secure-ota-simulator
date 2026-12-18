@@ -1,7 +1,8 @@
 # Architecture
 
 > **Status:** Initial draft. This document describes the intended design. The
-> components have not been implemented yet, and details may change.
+> certificate and signing scripts and the mTLS gateway are implemented; other
+> components are not, and details may change.
 
 ## Overview
 
