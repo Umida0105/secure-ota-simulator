@@ -120,9 +120,9 @@ The end-to-end test runs 18 checks in an isolated Compose project:
 | Wrong hardware, oversized image, or downgrade   | Rejected                               |
 
 The [CI workflow](.github/workflows/ci.yml) runs on every push and pull request.
-It scans for leaked secrets with Gitleaks, reports HIGH and CRITICAL image
-vulnerabilities with Trivy, and validates the scripts and Compose configuration.
-The end-to-end test is currently run locally.
+It runs the end-to-end test, scans for leaked secrets with Gitleaks, reports HIGH
+and CRITICAL image vulnerabilities with Trivy, and validates the scripts and
+Compose configuration.
 
 ## Project Structure
 
