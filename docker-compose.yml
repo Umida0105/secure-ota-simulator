@@ -36,7 +36,7 @@ services:
 
   gateway:
     <<: *hardening
-    image: nginx:1.30-alpine
+    image: nginx:1.31-alpine
     # The master process binds port 443 and reads the key as root, then starts
     # unprivileged workers.
     cap_add: [CHOWN, DAC_OVERRIDE, NET_BIND_SERVICE, SETGID, SETUID]
