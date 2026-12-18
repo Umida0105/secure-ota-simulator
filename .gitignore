@@ -17,6 +17,11 @@ certs/*.pfx
 !.env.example
 secrets/
 
+# Generated firmware packages and test data
+ota-server/packages/*
+!ota-server/packages/.gitkeep
+tests/.tmp.*
+
 # Python
 __pycache__/
 *.py[cod]

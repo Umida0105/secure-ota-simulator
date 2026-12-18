@@ -1,0 +1,17 @@
+FROM python:3.14-alpine
+
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+
+RUN addgroup -S -g 10001 ecu && adduser -S -D -H -u 10001 -G ecu ecu
+
+WORKDIR /app
+COPY requirements.txt ./
+RUN pip install --no-cache-dir --require-hashes --only-binary :all: -r requirements.txt
+
+COPY ecu_client ./ecu_client
+
+# Group-writable so that the container can run with any user ID in group 10001.
+RUN install -d -o ecu -g ecu -m 0770 /var/lib/ecu
+
+USER 10001:10001
+CMD ["python", "-m", "ecu_client"]

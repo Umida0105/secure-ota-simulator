@@ -1,7 +1,7 @@
 # Threat Model
 
-> **Status:** Initial draft. The mitigations below are design goals. Only the
-> gateway mTLS controls and the signing scripts have been implemented so far.
+> **Status:** Draft. The mitigations below are implemented in the simulator. They
+> have not been independently reviewed.
 
 This document uses STRIDE to identify threats to the system described in
 [architecture.md](architecture.md).
@@ -35,19 +35,19 @@ or control of the host running the simulator.
 
 ## Threats and Mitigations
 
-| ID   | STRIDE                 | Threat                                        | Planned mitigation                                                    |
+| ID   | STRIDE                 | Threat                                        | Mitigation                                                            |
 | ---- | ---------------------- | --------------------------------------------- | --------------------------------------------------------------------- |
 | T-01 | Spoofing               | A rogue server impersonates the OTA server    | Server certificate and hostname validation                            |
 | T-02 | Spoofing               | An unauthorized client poses as a vehicle     | Mandatory client certificates                                         |
 | T-03 | Tampering              | Firmware is modified in transit               | TLS, signed manifest, image digest                                    |
 | T-04 | Tampering              | A compromised server distributes malware      | Offline Ed25519 signing and pre-provisioned public key                |
-| T-05 | Tampering              | An old, vulnerable signed release is replayed | Reject versions not newer than the committed version                  |
+| T-05 | Tampering              | An old, vulnerable signed release is replayed | Reject versions older than the committed version                      |
 | T-06 | Tampering              | Firmware for different hardware is installed  | Signed hardware identifier checked by the vehicle                     |
 | T-07 | Repudiation            | An update result cannot be attributed         | Server logs tied to the client certificate identity                   |
 | T-08 | Information disclosure | Update traffic is intercepted                 | TLS encryption                                                        |
 | T-09 | Information disclosure | Keys are committed to the repository          | `.gitignore` rules, local key generation, and review                  |
 | T-10 | Denial of service      | A faulty or interrupted update bricks a unit  | Inactive-slot writes, trial boot, and automatic rollback              |
-| T-11 | Denial of service      | An oversized image exhausts storage           | Enforce the signed image size while downloading                       |
+| T-11 | Denial of service      | An oversized image exhausts storage           | Slot capacity check and signed size enforced while downloading        |
 | T-12 | Elevation of privilege | Unsigned code becomes the active firmware     | Verify before activation and fail closed                              |
 
 ## Residual Risks
