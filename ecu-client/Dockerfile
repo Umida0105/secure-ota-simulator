@@ -9,7 +9,9 @@ RUN addgroup -S -g 10001 ecu && adduser -S -D -H -u 10001 -G ecu ecu
 
 WORKDIR /app
 COPY requirements.txt ./
-RUN pip install --no-cache-dir --require-hashes --only-binary :all: -r requirements.txt
+# pip is not needed at runtime, and it bundles packages with known CVEs.
+RUN pip install --no-cache-dir --require-hashes --only-binary :all: -r requirements.txt \
+    && pip uninstall --yes --root-user-action=ignore pip
 
 COPY ecu_client ./ecu_client
 

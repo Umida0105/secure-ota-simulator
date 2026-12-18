@@ -28,6 +28,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Security
 
 - Alpine packages are upgraded during image builds to include the latest fixes.
+- pip is removed from the runtime images.
 
 [Unreleased]: https://github.com/Umida0105/secure-ota-simulator/commits/main
 [0.1.0]: https://github.com/Umida0105/secure-ota-simulator/releases/tag/v0.1.0
