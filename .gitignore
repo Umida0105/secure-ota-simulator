@@ -1,0 +1,58 @@
+# Certificates and key material (never commit these)
+certs/*.key
+certs/*.pem
+certs/*.crt
+certs/*.csr
+certs/*.srl
+certs/*.p12
+certs/*.pfx
+*.key
+*.pem
+*.p12
+*.pfx
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+secrets/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+
+# Node.js
+node_modules/
+npm-debug.log*
+yarn-error.log*
+
+# Docker
+docker-compose.override.yml
+compose.override.yaml
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+tmp/
+
+# Editors and operating systems
+.idea/
+.vscode/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
