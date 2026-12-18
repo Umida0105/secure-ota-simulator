@@ -21,6 +21,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - ECU client with update verification, A/B slots, and automatic rollback.
 - Docker Compose topology with separate internal and fleet networks.
 - Dummy firmware preparation script and end-to-end integration test.
+- CI workflow with secret scanning, image scanning, and configuration checks.
+- README with an overview, quick start, and test scenarios.
 
 [Unreleased]: https://github.com/Umida0105/secure-ota-simulator/commits/main
 [0.1.0]: https://github.com/Umida0105/secure-ota-simulator/releases/tag/v0.1.0
